@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     
     var correctAnswer = 0
+    @State var score = 0
     
     var body: some View {
         VStack {
@@ -20,11 +21,15 @@ struct ContentView: View {
             .frame(height: 350)
             HStack {
                 Spacer()
-                Text("Score: 0")
+                Text("Score: \(score)")
             }
             
             Button {
-                print("test Button 2")
+               if correctAnswer ==   0 {
+                    score += 1
+                } else {
+                    score -= 1
+               }
             } label: {
                 Image("dog")
                     .frame(maxWidth: .infinity)
@@ -34,7 +39,11 @@ struct ContentView: View {
             }
             
             Button {
-                print("test Button 2")
+                if correctAnswer == 1 {
+                    score += 1
+                } else {
+                    score -= 1
+                }
             } label: {
                 Image("cat")
                     .frame(maxWidth: .infinity)
@@ -43,7 +52,11 @@ struct ContentView: View {
                     .clipShape(.rect(cornerRadius: 10))            }
             
             Button {
-                print("test Button 2")
+                if correctAnswer == 2 {
+                    score += 1
+                } else {
+                    score -= 1
+                }
             } label: {
                 Image("fox")
                     .frame(maxWidth: .infinity)
