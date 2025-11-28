@@ -25,11 +25,7 @@ struct ContentView: View {
             }
             
             Button {
-               if correctAnswer ==   0 {
-                    score += 1
-                } else {
-                    score -= 1
-               }
+              check(answer: 0)
             } label: {
                 Image("dog")
                     .frame(maxWidth: .infinity)
@@ -39,11 +35,7 @@ struct ContentView: View {
             }
             
             Button {
-                if correctAnswer == 1 {
-                    score += 1
-                } else {
-                    score -= 1
-                }
+                check(answer: 1)
             } label: {
                 Image("cat")
                     .frame(maxWidth: .infinity)
@@ -52,11 +44,7 @@ struct ContentView: View {
                     .clipShape(.rect(cornerRadius: 10))            }
             
             Button {
-                if correctAnswer == 2 {
-                    score += 1
-                } else {
-                    score -= 1
-                }
+                check(answer: 2)
             } label: {
                 Image("fox")
                     .frame(maxWidth: .infinity)
@@ -69,6 +57,17 @@ struct ContentView: View {
         }
         .padding()
     }
+    
+    func check(answer: Int) {
+        if answer == correctAnswer {
+            score += 1
+        } else {
+            if score != 0 {
+                score -= 1
+            }
+        }
+    }
+    
 }
 
 #Preview {
